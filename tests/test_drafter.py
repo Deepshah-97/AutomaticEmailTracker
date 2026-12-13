@@ -1,10 +1,10 @@
-"""ClaudeDrafter request shape and response handling, with the SDK call stubbed."""
+"""AIDrafter request shape and response handling, with the SDK call stubbed."""
 
 from datetime import UTC, datetime
 from types import SimpleNamespace
 
 from app.ai.context import DraftContext
-from app.ai.draft import ClaudeDrafter, DraftOut
+from app.ai.draft import AIDrafter, DraftOut
 from app.gmail.thread import Message
 
 
@@ -63,7 +63,7 @@ def usage(**kw):
 
 
 def test_request_shape_and_parsing():
-    d = ClaudeDrafter("k", "claude-sonnet-5-5", "Company")
+    d = AIDrafter("k", "claude-sonnet-5-5", "Company")
     out = DraftOut(subject="Re: Demo", body="Hi Priya", needs_review=False, reason="SSO")
     calls = stub(
         d,
@@ -87,7 +87,7 @@ def test_request_shape_and_parsing():
 
 
 def test_refusal_becomes_needs_review():
-    d = ClaudeDrafter("k", "claude-sonnet-5-5", "Company")
+    d = AIDrafter("k", "claude-sonnet-5-5", "Company")
     stub(
         d,
         SimpleNamespace(
@@ -102,7 +102,7 @@ def test_refusal_becomes_needs_review():
 
 
 def test_feedback_is_included_on_retry():
-    d = ClaudeDrafter("k", "claude-sonnet-5-5", "Company")
+    d = AIDrafter("k", "claude-sonnet-5-5", "Company")
     out = DraftOut(subject="Re: Demo", body="Hi", needs_review=False, reason="x")
     calls = stub(
         d,
@@ -112,14 +112,14 @@ def test_feedback_is_included_on_retry():
     assert "limit 150" in calls[0]["messages"][0]["content"]
 
 
-def test_client_error_becomes_drafting_failed_with_claudes_message():
+def test_client_error_becomes_drafting_failed_with_the_api_message():
     import anthropic
     import httpx
     import pytest
 
     from app.ai.draft import DraftingFailed
 
-    d = ClaudeDrafter("k", "claude-sonnet-5-5", "Company")
+    d = AIDrafter("k", "claude-sonnet-5-5", "Company")
     body = {"type": "error", "error": {"type": "invalid_request_error", "message": "Your credit balance is too low"}}
     err = anthropic.BadRequestError(
         "Error code: 400",

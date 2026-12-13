@@ -1,7 +1,7 @@
 import os
 from functools import lru_cache
 
-from pydantic import field_validator, model_validator
+from pydantic import AliasChoices, Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -9,8 +9,10 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
     database_url: str = "postgresql+psycopg://agent:agent@localhost:5432/followup"
-    anthropic_api_key: str = ""
-    claude_model: str = "claude-sonnet-5-5"
+    # AI model used for drafting. The second env var name in each pair is the older one, still accepted
+    # so existing deployments keep working.
+    ai_api_key: str = Field("", validation_alias=AliasChoices("AI_API_KEY", "ANTHROPIC_API_KEY"))
+    ai_model: str = Field("claude-sonnet-5-5", validation_alias=AliasChoices("AI_MODEL", "CLAUDE_MODEL"))
     google_client_id: str = ""
     google_client_secret: str = ""
     oauth_redirect_uri: str = "http://localhost:8000/oauth/google/callback"
@@ -47,6 +49,12 @@ class Settings(BaseSettings):
     def _clean(cls, v: str) -> str:
         # Values pasted into .env from a browser or TextEdit can carry spaces or smart quotes.
         return v.strip().strip("\"'\u201c\u201d\u2018\u2019").strip() if isinstance(v, str) else v
+
+    @field_validator("ai_model", mode="before")
+    @classmethod
+    def _default_model(cls, v: str) -> str:
+        # A blank AI_MODEL= line means "use the default", not "use no model".
+        return v if (v or "").strip() else cls.model_fields["ai_model"].default
 
     @field_validator("database_url", mode="before")
     @classmethod
