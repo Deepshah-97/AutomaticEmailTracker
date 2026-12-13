@@ -61,7 +61,7 @@ def _bearer(request: Request) -> str:
 def require_client(request: Request) -> Caller:
     settings: Settings = request.app.state.settings
     token = _bearer(request)
-    # Own short session, so routes that call Gmail or Claude don't hold a transaction open.
+    # Own short session, so routes that call Gmail or the AI model don't hold a transaction open.
     with session_scope() as db:
         client = db.scalar(select(ApiClient).where(ApiClient.api_key_hash == hash_key(token)))
         if client is None or not client.active:

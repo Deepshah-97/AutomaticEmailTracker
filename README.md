@@ -1,6 +1,6 @@
 # Follow-Up Agent
 
-Watches Gmail threads for clients who have gone quiet, drafts a short follow-up with Claude, and sends it from
+Watches Gmail threads for clients who have gone quiet, drafts a short follow-up with an AI model, and sends it from
 the owner's own Gmail after approval (or automatically in `auto` mode). It stops as soon as the client replies,
 a meeting is booked, the task is closed, or the client opts out.
 
@@ -9,8 +9,8 @@ demo dashboard keeps a copy of it.
 
 ## Stack
 
-Python 3.12, FastAPI, SQLAlchemy 2 + Alembic on PostgreSQL 16, APScheduler, the Anthropic SDK
-(`claude-sonnet-5-5` with structured outputs), and the Gmail API.
+Python 3.12, FastAPI, SQLAlchemy 2 + Alembic on PostgreSQL 16, APScheduler, an AI model API with structured outputs
+(model set by `AI_MODEL`), and the Gmail API.
 
 ## Run locally
 
@@ -58,7 +58,7 @@ instructions are in [docs/deploy-render.md](docs/deploy-render.md).
 
 - **Checks** run hourly. A task becomes due after its wait (business days, owner's time zone) from the
   scenario baseline. The thread is re-read from Gmail; any client reply stops the task.
-- **Drafts** are written by Claude from the thread, notes and the owner's style examples. A safety check rejects
+- **Drafts** are written by the AI model from the thread, notes and the owner's style examples. A safety check rejects
   placeholders, invented numbers, dates or offers, AI mentions, and more than 150 words; anything doubtful is
   flagged `needs_review`.
 - **Sending** happens only inside 08:30–17:30 on weekdays in the owner's time zone. Gmail is re-read right
@@ -75,7 +75,7 @@ that blanks email bodies after 180 days.
 
 ## Tests
 
-The tests use a real Postgres (they create and drop a `followup_test` database) with fake Gmail and Claude.
+The tests use a real Postgres (they create and drop a `followup_test` database) with fake Gmail and a fake AI model.
 
 ```bash
 docker compose up -d db

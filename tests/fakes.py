@@ -1,4 +1,4 @@
-"""In-memory stand-ins for Gmail and Claude, used by the tests and the local demo seed."""
+"""In-memory stand-ins for Gmail and the AI model, used by the tests and the local demo seed."""
 
 import base64
 import email

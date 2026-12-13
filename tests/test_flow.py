@@ -1,4 +1,4 @@
-"""End-to-end flows through the API with Gmail and Claude faked."""
+"""End-to-end flows through the API with Gmail and the AI model faked."""
 
 from datetime import timedelta
 
@@ -233,7 +233,7 @@ def test_drafting_failure_is_shown_on_the_task(env):
     from app.ai.draft import DraftingFailed
 
     def fail(ctx, feedback=None):
-        raise DraftingFailed("Claude API error 401: invalid x-api-key")
+        raise DraftingFailed("AI model API error 401: invalid x-api-key")
 
     env.drafter.draft = fail
     env.seed_thread()
