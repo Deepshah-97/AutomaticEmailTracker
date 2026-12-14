@@ -5,7 +5,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from .ai.draft import ClaudeDrafter, Drafter
+from .ai.draft import AIDrafter, Drafter
 from .api import admin, drafts, oauth, tasks, users
 from .config import Settings, get_settings
 from .core import errors
@@ -36,7 +36,7 @@ def create_app(
             max_request_body_size="never",
         )
     init_engine(settings.database_url)
-    drafter = drafter or ClaudeDrafter(settings.anthropic_api_key, settings.claude_model, settings.company_name)
+    drafter = drafter or AIDrafter(settings.ai_api_key, settings.ai_model, settings.company_name)
     gmail_factory = gmail_factory or (
         lambda token: GoogleGmail(token, settings.google_client_id, settings.google_client_secret)
     )

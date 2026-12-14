@@ -334,7 +334,7 @@ def preview(
     caller: Caller = Depends(require_client),
     eng: FollowupEngine = Depends(engine),
 ) -> dict:
-    # Short sessions only: no transaction is held during the Gmail and Claude calls.
+    # Short sessions only: no transaction is held during the Gmail and AI model calls.
     with session_scope() as db:
         task = scoped_task(db, caller, task_id)
         if task.status in TERMINAL:

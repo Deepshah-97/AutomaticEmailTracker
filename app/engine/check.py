@@ -2,7 +2,7 @@
 
 Rules that hold everywhere in this module:
 * Work is claimed in a short transaction (row lock + lease); no transaction is held during Gmail
-  or Claude calls.
+  or AI model calls.
 * Gmail is re-read immediately before every send; terminal conditions outrank an approval.
 * One followups row per (task, sequence) for its whole life; a send is attempted at most once per
   outbound Message-ID, and an unconfirmed send becomes delivery_unknown, never a blind resend.

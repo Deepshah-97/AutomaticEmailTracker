@@ -43,7 +43,7 @@ Terminal.
    | Setting | What to type |
    |---|---|
    | `DATABASE_URL` | Your **DATABASE URL** from step 0 |
-   | `ANTHROPIC_API_KEY` | Your Anthropic key (the same one in your Mac's `.env`) |
+   | `AI_API_KEY` | Your AI model API key (the same one in your Mac's `.env`) |
    | `GOOGLE_CLIENT_ID` | Same as your Mac's `.env` |
    | `GOOGLE_CLIENT_SECRET` | Same as your Mac's `.env` |
    | `TEST_ALLOWLIST` | Your two test Gmail addresses, separated by a comma |
@@ -112,11 +112,11 @@ From now on the agent checks every hour by itself, even with your Mac off. You c
 - **The dashboard doesn't update live after a send:** the `webhook_url` in step 5 must be your real
   **DASHBOARD URL** followed by `/webhooks/agent`. If it was wrong, run the `api-clients` command again with
   the right address and put the new `api_key` and `webhook_secret` into the dashboard (step 5.3).
-- **A service shows "Failed":** open it, click **Logs**, and send the last red lines to Claude (they contain no
-  keys).
+- **A service shows "Failed":** open it, click **Logs**, and copy the last red lines for troubleshooting (they
+  contain no keys).
 - **The dashboard shows an error about the agent right after waking up:** the agent was still asleep. Wait a
   minute and reload the page.
-- **No draft appears:** check the agent's **Logs**; the usual cause is an unfunded Anthropic key.
+- **No draft appears:** check the agent's **Logs**; the usual cause is an unfunded AI model API key.
 - **The agent fails with "could not connect" or "password authentication failed":** check `DATABASE_URL`
   in `followup-agent → Environment`. It must be the **Session pooler** string with your real password in it.
 - **Supabase says the project is paused:** Supabase pauses free projects after a week with no use. Open the

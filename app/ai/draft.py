@@ -1,4 +1,4 @@
-"""Turn context into a follow-up email with Claude, returning validated JSON."""
+"""Turn context into a follow-up email with the AI model, returning validated JSON."""
 
 import logging
 from dataclasses import dataclass
@@ -47,10 +47,10 @@ class DraftingUnavailable(Exception):
 
 
 class DraftingFailed(Exception):
-    """Claude refused the request (bad key, no credit, bad model): retrying will not help."""
+    """The AI model API refused the request (bad key, no credit, bad model): retrying will not help."""
 
 
-class ClaudeDrafter:
+class AIDrafter:
     def __init__(self, api_key: str, model: str, company_name: str, effort: str = "medium") -> None:
         import anthropic
 
@@ -98,7 +98,7 @@ class ClaudeDrafter:
                 raise DraftingUnavailable(str(exc)) from exc
             body = exc.body if isinstance(exc.body, dict) else {}
             detail = (body.get("error") or {}).get("message") or exc.message
-            raise DraftingFailed(f"Claude API error {exc.status_code}: {detail}") from exc
+            raise DraftingFailed(f"AI model API error {exc.status_code}: {detail}") from exc
 
         usage = resp.usage
         cost = self._cost(resp.model or self.model, usage)
